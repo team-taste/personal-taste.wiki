@@ -1,5 +1,5 @@
 # ERD
-![personal_taste](https://user-images.githubusercontent.com/18029569/96336232-3b9bea00-10b9-11eb-9c2b-711e492ccd38.png)
+![personal_taste](https://user-images.githubusercontent.com/18029569/99897627-655eb700-2cde-11eb-90f1-81a9ba9be062.png)
 
 #### host :
 #### domain : personal_taste
@@ -46,10 +46,12 @@ CREATE TABLE IF NOT EXISTS `personal_taste`.`user_taste` (
   `id` BIGINT(20) NOT NULL AUTO_INCREMENT,
   `user_id` BIGINT(20) NOT NULL,
   `taste_option_id` BIGINT(20) NOT NULL,
+  `active_yn` TINYINT(1) NOT NULL,
   `created_at` DATETIME NOT NULL,
   `created_by` VARCHAR(45) NOT NULL,
   `updated_at` DATETIME NOT NULL,
   `updated_by` VARCHAR(45) NOT NULL,
-  PRIMARY KEY (`id`))
+  PRIMARY KEY (`id`)
+)
 ENGINE = InnoDB
 ```
