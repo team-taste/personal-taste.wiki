@@ -1,8 +1,16 @@
-## Error Response
+## Error Response [공통]
+
+#### response body field
+|name|required|description|
+|----|--------|-----------|
+|error_code|O|서버에서 정의한 에러 코드(http status와 별개)|
+|error_message|O|에러 메시지|
+
+#### body example
 ```json
 { 
-    "error_code" : "",
-    "error_message" : ""
+    "error_code" : "NOT_FOUND",
+    "error_message" : "찾을 수 없습니다."
 }
 ```
 
