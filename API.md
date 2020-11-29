@@ -29,6 +29,6 @@
 - 취향 추가
 - 취향 삭제
 
-TASTE_OPTION
+## TASTE_OPTION
 - 취향 선택지 추가
 - 취향 선택지 삭제
