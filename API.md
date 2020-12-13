@@ -33,12 +33,134 @@
 
 ## TASTE
 ### 취향 목록 조회
+
+GET `/api/v1/tastes`
+
+#### response body field
+|name|required|description|
+|----|--------|-----------|
+|tastes[]|O|취향 목록|
+|tastes[].id|O|취향 id|
+|tastes[].name|O|취향 이름|
+|tastes[].taste_options[]|O|취향 선택지 목록|
+|tastes[].taste_options[].id|O|취향 선택지 id|
+|tastes[].taste_options[].name|O|취향 선택지 이름|
+
+#### body example
+```json
+{
+  "tastes": [
+    {
+      "id": 1,
+      "name": "sauce",
+      "taste_options": [
+        {
+          "id": 1,
+          "name": "dip"
+        },
+        {
+          "id": 2,
+          "name": "pour"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "coke",
+      "taste_options": [
+        {
+          "id": 3,
+          "name": "coca"
+        },
+        {
+          "id": 4,
+          "name": "pepsi"
+        }
+      ]
+    }
+  ]
+}
+```
+
+### 취향 단건 조회
+여기서 취향 선택지 목록을 확인할 수 있다.
+
+GET `/api/v1/tastes/{taste_id}`
+
+#### response body field
+|name|required|description|
+|----|--------|-----------|
+|taste|O|취향 객체|
+|taste.id|O|취향 id|
+|taste.name|O|취향 이름|
+|taste.taste_options[]|O|취향 선택지 목록|
+|taste.taste_options[].id|O|취향 선택지 id|
+|taste.taste_options[].name|O|취향 선택지 이름|
+
+#### body example
+```json
+{
+  "taste": {
+    "id": 1,
+    "name": "sauce",
+    "taste_options": [
+      {
+        "id": 1,
+        "name": "dip"
+      },
+      {
+        "id": 2,
+        "name": "pour"
+      }
+    ]
+  }
+}
+```
+
+
 ### 취향 추가
+
+POST `/api/v1/tastes`
+
+#### request body field
+|name|required|description|
+|----|--------|-----------|
+|taste|O|취향 객체|
+|taste.name|O|취향 이름|
+|taste.priority|O|취향 우선순위|
+
+#### body example
+```json
+{
+   "taste": {
+      "name": "먹기",
+      "priority": 1
+   }
+}
+```
+
 ### 취향 삭제
+
+DELETE `/api/v1/tastes/{taste_id}`
 
 ---
 
 ## TASTE_OPTION
-### 취향 선택지 조회
+~취향 선택지 조회~
 ### 취향 선택지 추가
+
+POST `/api/v1/tastes/{taste_id}/options`
+
+#### request body field
+|name|required|description|
+|----|--------|-----------|
+|name|O|취향 선택지 이름
+
+#### body example
+```json
+{"name": "찍먹"}
+```
+
 ### 취향 선택지 삭제
+
+DELETE `/api/v1/tastes/{taste_id}/options/{taste_option_id}`
