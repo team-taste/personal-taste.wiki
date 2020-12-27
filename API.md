@@ -39,6 +39,39 @@ DELETE `/api/v1/users/{user-id}`
 
 ## USER_TASTE
 ### 사용자 취향 조회
+GET `/api/v1/user-tastes`
+
+#### request header
+|name|required|description|
+|----|--------|-----------|
+|user-id|O|user-id|
+
+#### response body field
+|name|required|description|
+|----|--------|-----------|
+|user_tastes[].taste_name|O|취향 이름|
+|user_tastes[].option_name|O|선택지 이름|
+|user_tastes[].active_y_n|O|활성화 여부|
+
+```json
+{
+    "user_tastes" :[
+        { 
+            "taste_name" : "탕수육 소스",
+            "option_name" : "찍먹",
+            "active_y_n" : true
+        },
+        {   
+            "taste_name" : "콜라 취향",
+            "option_name" : "펩시",
+            "active_y_n" : true
+        },
+        ...
+    ]
+}
+```
+
+
 ### 사용자 취향 추가
 ### 사용자 취향 삭제
 
