@@ -18,7 +18,20 @@
 
 ## USER
 ### user 생성
+POST `/api/v1/users`
+
+#### request body field
+|name|required|description|
+|----|--------|-----------|
+|user.email|O|email|
+|user.name|O|이름|
+|user.password|O|password|
+|user.age|X|나이|
+|user.gender|X|성별|
+
 ### user 탈퇴
+DELETE `/api/v1/users/{user-id}`
+
 ### user 로그인
 ### user 로그아웃
 
