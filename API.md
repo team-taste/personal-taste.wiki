@@ -73,7 +73,56 @@ GET `/api/v1/user-tastes`
 
 
 ### 사용자 취향 추가
+POST `/api/v1/user-tastes`
+
+#### request header
+|name|required|description|
+|----|--------|-----------|
+|user-id|O|user-id|
+
+#### request body field
+|name|required|description|
+|----|--------|-----------|
+|taste_option_ids|O|취향 목록|
+
+#### body example
+```json
+{"taste_option_ids": [1, 3, 4, 5] }
+```
+
+#### response body field
+|name|required|description|
+|----|--------|-----------|
+|user_option_ids|O|사용자 취향 id 목록|
+
+#### body example
+```json
+{"user_option_ids": [3, 6, 22, 4] }
+```
+
 ### 사용자 취향 삭제
+DELETE `/api/v1/user-tastes`
+
+#### request header
+|name|required|description|
+|----|--------|-----------|
+|user-id|O|user-id|
+
+#### request body field
+|name|required|description|
+|----|--------|-----------|
+|taste_option_ids|O|취향 목록|
+
+
+#### response body field
+|name|required|description|
+|----|--------|-----------|
+|user_option_ids|O|사용자 취향 id 목록|
+
+#### body example
+```json
+{"user_option_ids": [3, 6, 22, 4] }
+```
 
 ---
 
